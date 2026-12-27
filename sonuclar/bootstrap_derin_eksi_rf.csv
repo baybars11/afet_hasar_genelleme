@@ -1,0 +1,10 @@
+senaryo,karsilastirma,AUC_farki,GA_alt,GA_ust
+D1,ResNet18 önce+sonra − RF,0.064,0.042,0.093
+D1,ResNet18 sadece sonra − RF,0.066,0.038,0.099
+D1,Küçük CNN − RF,0.006,-0.021,0.034
+D2,ResNet18 önce+sonra − RF,-0.023,-0.042,-0.003
+D2,ResNet18 sadece sonra − RF,-0.006,-0.026,0.015
+D2,Küçük CNN − RF,-0.091,-0.109,-0.07
+D3,ResNet18 önce+sonra − RF,0.02,0.0,0.05
+D3,ResNet18 sadece sonra − RF,0.02,-0.001,0.054
+D3,Küçük CNN − RF,-0.02,-0.044,0.012

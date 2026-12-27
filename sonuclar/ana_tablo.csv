@@ -1,0 +1,13 @@
+senaryo,yöntem,ROC_AUC,PR_AUC,F1
+D1,piksel farkı,0.693,0.616,0.619
+D1,RF (GLCM+histogram),0.883,0.853,0.787
+D1,ResNet18 (sadece sonra),0.949 ± 0.001,0.942 ± 0.001,0.850 ± 0.005
+D1,ResNet18 (önce+sonra),0.947 ± 0.004,0.937 ± 0.004,0.844 ± 0.005
+D2,piksel farkı,0.644,0.440,0.540
+D2,RF (GLCM+histogram),0.730,0.601,0.552
+D2,ResNet18 (sadece sonra),0.724 ± 0.005,0.587 ± 0.022,0.353 ± 0.045
+D2,ResNet18 (önce+sonra),0.707 ± 0.009,0.570 ± 0.009,0.353 ± 0.055
+D3,piksel farkı,0.689,0.668,0.615
+D3,RF (GLCM+histogram),0.852,0.848,0.784
+D3,ResNet18 (sadece sonra),0.872 ± 0.007,0.894 ± 0.007,0.670 ± 0.049
+D3,ResNet18 (önce+sonra),0.872 ± 0.008,0.883 ± 0.007,0.637 ± 0.039

@@ -1,0 +1,14 @@
+grup,test_olay,TUM,LOEO,LOMO
+rüzgâr,hurricane-matthew,-0.055 ± 0.006,-0.111 ± 0.029,-0.134 ± 0.008
+rüzgâr,hurricane-michael,-0.005 ± 0.005,-0.030 ± 0.003,0.007 ± 0.004
+rüzgâr,joplin-tornado,-0.000 ± 0.001,0.001 ± 0.000,-0.020 ± 0.018
+rüzgâr,moore-tornado,-0.000 ± 0.000,-0.001 ± 0.001,-0.063 ± 0.048
+rüzgâr,tuscaloosa-tornado,-0.001 ± 0.001,0.000 ± 0.002,-0.013 ± 0.031
+su,hurricane-florence,0.007 ± 0.002,0.136 ± 0.027,0.135 ± 0.034
+su,hurricane-harvey,0.008 ± 0.002,0.067 ± 0.013,0.048 ± 0.025
+su,nepal-flooding,-0.009 ± 0.007,-0.042 ± 0.007,-0.102 ± 0.041
+tsunami,palu-tsunami,0.009 ± 0.001,-0.009 ± 0.009,-0.011 ± 0.013
+yangın,portugal-wildfire,0.004 ± 0.003,0.033 ± 0.012,0.047 ± 0.022
+yangın,santa-rosa-wildfire,-0.003 ± 0.001,0.007 ± 0.005,0.032 ± 0.021
+yangın,socal-fire,0.004 ± 0.001,0.008 ± 0.001,0.004 ± 0.015
+yangın,woolsey-fire,0.003 ± 0.001,0.004 ± 0.002,0.040 ± 0.007

@@ -1,0 +1,11 @@
+olay,egitimde,bina,hasarli,AUC_son,F1_son,AUC_onson,F1_onson
+guatemala-volcano,HAYIR,27,1,,,,
+hurricane-florence,evet,2044,382,0.988,0.881,0.992,0.912
+hurricane-harvey,evet,6705,2562,0.926,0.808,0.937,0.823
+hurricane-matthew,evet,1591,989,0.957,0.913,0.955,0.912
+hurricane-michael,evet,4196,590,0.928,0.627,0.924,0.636
+mexico-earthquake,HAYIR,11198,29,0.783,0.013,0.685,0.009
+midwest-flooding,evet,2328,71,0.964,0.759,0.96,0.706
+palu-tsunami,evet,12288,1479,0.954,0.725,0.957,0.768
+santa-rosa-wildfire,evet,4164,970,0.997,0.946,0.997,0.941
+socal-fire,evet,4036,485,0.972,0.799,0.973,0.809

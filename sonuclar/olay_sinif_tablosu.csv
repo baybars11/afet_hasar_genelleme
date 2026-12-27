@@ -1,0 +1,11 @@
+,major-damage,destroyed,no-damage,un-classified,minor-damage,hasarsiz,hasarli,hasarli_orani_%,tur
+palu-tsunami,571,4966,25455,401,1,25455,5537,17.9,deprem/tsunami
+mexico-earthquake,18,2,32066,75,110,32066,20,0.1,deprem/tsunami
+hurricane-harvey,8238,401,11423,289,2663,11423,8639,43.1,kasırga
+hurricane-matthew,1945,2147,2515,784,6548,2515,4092,61.9,kasırga
+hurricane-michael,1902,757,14588,232,5207,14588,2659,15.4,kasırga
+hurricane-florence,1245,54,4689,326,132,4689,1299,21.7,kasırga
+midwest-flooding,119,75,8128,285,149,8128,194,2.3,sel
+guatemala-volcano,9,25,639,174,9,639,34,5.1,volkan
+santa-rosa-wildfire,63,3471,9285,53,78,9285,3534,27.6,yangın
+socal-fire,51,1329,8638,374,83,8638,1380,13.8,yangın

@@ -1,0 +1,53 @@
+mimari,girdi,grup,test_olay,TUM,LOEO,LOMO,LOEO−TUM,LOMO−LOEO
+effb0,onson,rüzgâr,hurricane-matthew,0.874,0.757,0.777,-0.117,0.021
+effb0,onson,rüzgâr,hurricane-michael,0.931,0.869,0.737,-0.062,-0.133
+effb0,onson,rüzgâr,joplin-tornado,0.996,0.993,0.975,-0.003,-0.018
+effb0,onson,rüzgâr,moore-tornado,1.000,0.997,0.980,-0.002,-0.017
+effb0,onson,rüzgâr,tuscaloosa-tornado,0.991,0.974,0.937,-0.018,-0.036
+effb0,onson,su,hurricane-florence,0.985,0.903,0.592,-0.082,-0.310
+effb0,onson,su,hurricane-harvey,0.931,0.554,0.529,-0.376,-0.025
+effb0,onson,su,nepal-flooding,0.937,0.584,0.464,-0.353,-0.120
+effb0,onson,tsunami,palu-tsunami,0.972,0.883,0.900,-0.090,0.017
+effb0,onson,yangın,portugal-wildfire,0.965,0.929,0.891,-0.036,-0.038
+effb0,onson,yangın,santa-rosa-wildfire,0.993,0.989,0.952,-0.004,-0.038
+effb0,onson,yangın,socal-fire,0.980,0.965,0.877,-0.015,-0.088
+effb0,onson,yangın,woolsey-fire,0.988,0.973,0.877,-0.015,-0.096
+effb0,son,rüzgâr,hurricane-matthew,0.899,0.856,0.874,-0.043,0.018
+effb0,son,rüzgâr,hurricane-michael,0.939,0.880,0.712,-0.059,-0.168
+effb0,son,rüzgâr,joplin-tornado,0.996,0.992,0.949,-0.005,-0.043
+effb0,son,rüzgâr,moore-tornado,0.999,0.997,0.970,-0.002,-0.027
+effb0,son,rüzgâr,tuscaloosa-tornado,0.996,0.980,0.909,-0.016,-0.071
+effb0,son,su,hurricane-florence,0.974,0.722,0.548,-0.252,-0.174
+effb0,son,su,hurricane-harvey,0.929,0.529,0.533,-0.400,0.004
+effb0,son,su,nepal-flooding,0.934,0.566,0.407,-0.367,-0.159
+effb0,son,tsunami,palu-tsunami,0.970,0.902,0.888,-0.069,-0.014
+effb0,son,yangın,portugal-wildfire,0.970,0.884,0.886,-0.086,0.002
+effb0,son,yangın,santa-rosa-wildfire,0.991,0.984,0.926,-0.007,-0.058
+effb0,son,yangın,socal-fire,0.978,0.954,0.908,-0.024,-0.046
+effb0,son,yangın,woolsey-fire,0.987,0.968,0.889,-0.019,-0.079
+resnet18,onson,rüzgâr,hurricane-matthew,0.849 ± 0.011,0.760 ± 0.025,0.736 ± 0.012,-0.089 ± 0.036,-0.024 ± 0.037
+resnet18,onson,rüzgâr,hurricane-michael,0.926 ± 0.004,0.829 ± 0.007,0.717 ± 0.004,-0.098 ± 0.010,-0.112 ± 0.008
+resnet18,onson,rüzgâr,joplin-tornado,0.997 ± 0.000,0.993 ± 0.000,0.931 ± 0.019,-0.004 ± 0.000,-0.062 ± 0.018
+resnet18,onson,rüzgâr,moore-tornado,0.999 ± 0.000,0.997 ± 0.001,0.913 ± 0.051,-0.002 ± 0.001,-0.084 ± 0.051
+resnet18,onson,rüzgâr,tuscaloosa-tornado,0.994 ± 0.001,0.975 ± 0.004,0.866 ± 0.030,-0.018 ± 0.004,-0.109 ± 0.030
+resnet18,onson,su,hurricane-florence,0.986 ± 0.001,0.861 ± 0.017,0.678 ± 0.011,-0.126 ± 0.017,-0.182 ± 0.021
+resnet18,onson,su,hurricane-harvey,0.929 ± 0.002,0.595 ± 0.001,0.551 ± 0.025,-0.334 ± 0.003,-0.044 ± 0.026
+resnet18,onson,su,nepal-flooding,0.921 ± 0.004,0.539 ± 0.026,0.377 ± 0.032,-0.382 ± 0.028,-0.162 ± 0.051
+resnet18,onson,tsunami,palu-tsunami,0.979 ± 0.001,0.898 ± 0.009,0.886 ± 0.014,-0.081 ± 0.009,-0.012 ± 0.022
+resnet18,onson,yangın,portugal-wildfire,0.968 ± 0.002,0.937 ± 0.005,0.906 ± 0.001,-0.031 ± 0.007,-0.030 ± 0.006
+resnet18,onson,yangın,santa-rosa-wildfire,0.989 ± 0.000,0.985 ± 0.001,0.967 ± 0.004,-0.004 ± 0.001,-0.018 ± 0.004
+resnet18,onson,yangın,socal-fire,0.978 ± 0.002,0.966 ± 0.001,0.911 ± 0.002,-0.012 ± 0.003,-0.055 ± 0.002
+resnet18,onson,yangın,woolsey-fire,0.989 ± 0.001,0.974 ± 0.001,0.927 ± 0.007,-0.014 ± 0.001,-0.047 ± 0.007
+resnet18,son,rüzgâr,hurricane-matthew,0.904 ± 0.006,0.871 ± 0.005,0.870 ± 0.009,-0.033 ± 0.008,-0.001 ± 0.011
+resnet18,son,rüzgâr,hurricane-michael,0.931 ± 0.001,0.859 ± 0.006,0.710 ± 0.003,-0.072 ± 0.007,-0.148 ± 0.008
+resnet18,son,rüzgâr,joplin-tornado,0.997 ± 0.000,0.992 ± 0.001,0.951 ± 0.008,-0.005 ± 0.001,-0.041 ± 0.007
+resnet18,son,rüzgâr,moore-tornado,0.999 ± 0.000,0.997 ± 0.000,0.976 ± 0.003,-0.001 ± 0.000,-0.021 ± 0.003
+resnet18,son,rüzgâr,tuscaloosa-tornado,0.995 ± 0.001,0.975 ± 0.003,0.878 ± 0.001,-0.020 ± 0.002,-0.097 ± 0.004
+resnet18,son,su,hurricane-florence,0.979 ± 0.003,0.724 ± 0.022,0.544 ± 0.023,-0.255 ± 0.020,-0.181 ± 0.002
+resnet18,son,su,hurricane-harvey,0.921 ± 0.002,0.528 ± 0.012,0.503 ± 0.010,-0.393 ± 0.011,-0.024 ± 0.020
+resnet18,son,su,nepal-flooding,0.930 ± 0.003,0.581 ± 0.031,0.479 ± 0.046,-0.350 ± 0.030,-0.102 ± 0.036
+resnet18,son,tsunami,palu-tsunami,0.969 ± 0.001,0.907 ± 0.000,0.896 ± 0.000,-0.062 ± 0.001,-0.011 ± 0.000
+resnet18,son,yangın,portugal-wildfire,0.963 ± 0.002,0.904 ± 0.008,0.859 ± 0.022,-0.060 ± 0.006,-0.044 ± 0.016
+resnet18,son,yangın,santa-rosa-wildfire,0.992 ± 0.002,0.978 ± 0.004,0.935 ± 0.019,-0.014 ± 0.002,-0.043 ± 0.023
+resnet18,son,yangın,socal-fire,0.974 ± 0.000,0.958 ± 0.002,0.907 ± 0.017,-0.016 ± 0.002,-0.052 ± 0.016
+resnet18,son,yangın,woolsey-fire,0.986 ± 0.000,0.971 ± 0.001,0.887 ± 0.001,-0.015 ± 0.000,-0.084 ± 0.001

@@ -1,0 +1,13 @@
+olay,tohum,fark,CI_alt,CI_ust,sahne_sayisi
+hurricane-harvey,1,0.087,0.061,0.116,281
+hurricane-harvey,2,0.061,0.031,0.096,281
+hurricane-matthew,1,-0.066,-0.105,-0.025,215
+hurricane-matthew,2,-0.096,-0.138,-0.055,215
+hurricane-michael,1,-0.019,-0.031,-0.006,328
+hurricane-michael,2,-0.012,-0.025,0.001,328
+hurricane-florence,1,0.323,0.287,0.359,293
+hurricane-florence,2,0.391,0.349,0.436,293
+santa-rosa-wildfire,1,0.01,0.004,0.015,218
+santa-rosa-wildfire,2,0.009,0.004,0.015,218
+socal-fire,1,0.02,0.012,0.028,362
+socal-fire,2,0.048,0.037,0.06,362
