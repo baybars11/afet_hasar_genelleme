@@ -38,7 +38,7 @@ select{display:block;margin-top:4px;font:inherit;padding:8px 10px;border:1px sol
 figcaption{font-size:14px;margin-bottom:4px}img{width:100%;display:block;border-radius:4px}
 .tablo{overflow-x:auto;margin-bottom:18px}table{border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{border-bottom:1px solid #d5dbe1;padding:6px 16px 6px 0;text-align:left;white-space:nowrap}th{font-size:14px;font-weight:500;color:#4a5866}
-h2{font-size:20px;margin:28px 0 6px}.oncelik{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 28px;align-items:start}footer{margin-top:22px;font-size:14px;color:#4a5866}</style></head><body>
+h2{font-size:20px;margin:28px 0 6px}.oncelik{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 28px;align-items:start}.uyari{max-width:75ch;padding:12px 14px;border:1px solid #d9822b;background:#fff4e5;border-radius:6px;font-weight:600}.uyari[hidden]{display:none}footer{margin-top:22px;font-size:14px;color:#4a5866}</style></head><body>
 <h1>Uydu görüntülerinden bina hasar sınıflandırması</h1>
 <p>ResNet18 modeli her binayı <b>hasarlı (kırmızı)</b> ya da <b>hasarsız (yeşil)</b> olarak sınıflandırır. Gri binalar (hafif hasarlı, sınıflandırılmamış ya da çok küçük) değerlendirmeye girmez. "Bu afeti hiç görmedi" seçeneğinde o afet eğitimden tamamen çıkarılmıştır.</p>
 <div class="kontrol"><label>Sahne<select id="s"></select></label>
@@ -50,6 +50,7 @@ h2{font-size:20px;margin:28px 0 6px}.oncelik{display:grid;grid-template-columns:
 <figure><figcaption>Afet sonrası: model tahmini</figcaption><img id="i3" alt="Model tahminleri"></figure></div>
 <h2>Öncelik haritası</h2>
 <p>Sahne 8×8 kareye bölünür. Kareler, modelin hasarlı bulduğu bina sayısına göre sıralanır; ilk 5 kare numaralıdır. Modelin kaçırdığı binalar listeye yansımaz, bu yüzden listede olmayan kare hasarsız demek değildir.</p>
+<p id="u" class="uyari" role="status" hidden></p>
 <div class="oncelik"><img id="i4" alt="Öncelik haritası"><div><div class="tablo"><table><thead><tr><th>Sıra<th>Kare<th>Hasarlı bulunan<th>Değerlendirilen bina</tr></thead><tbody id="l"></tbody></table></div><p id="n"></p></div></div>
 <footer><p>Tahminler önceden hesaplanmıştır. Tek bir sahnedeki sonuç genel başarımı göstermez. Bina sınırları xBD etiketlerinden alınır, sistem binaları kendisi bulmaz. Araştırma amaçlı bir prototiptir, saha doğrulamasının yerini tutmaz.</p>
 <p>Veri: xBD (Gupta vd., 2019), görüntüler Maxar Open Data Program, CC BY-NC-SA 4.0. Görüntülerin üzerine bina sınırları ve renkler eklenmiştir.</p></footer>
@@ -59,8 +60,9 @@ function ciz(){const v=V[q('s').value],k=q('g').value+'_'+q('b').value;
 q('i1').src=`img/${v.id}_on.jpg`;q('i2').src=`img/${v.id}_gercek.jpg`;q('i3').src=`img/${v.id}_${k}.jpg`;
 q('o').innerHTML=v.ozet[k].map(x=>`<td>${x}</td>`).join('');
 q('i4').src=`img/${v.id}_${k}_oncelik.jpg`;q('l').innerHTML=v.liste[k].map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('');
-q('n').textContent=v.liste[k].length?`Bu kareler, gerçekte hasarlı binaların ${v.oran[k][0]} kadarını, değerlendirilen bütün binaların ${v.oran[k][1]} kadarını içeriyor.`:'Model bu sahnede hasarlı bina bulmadı, öncelik listesi yok.'}
+q('n').textContent=v.liste[k].length?`Bu kareler, gerçekte hasarlı binaların ${v.oran[k][0]} kadarını, değerlendirilen bütün binaların ${v.oran[k][1]} kadarını içeriyor.`:'';
+const h=+v.ozet[k][2],u=h===0?__BOS__:h<__AZ__?__AZM__:'';q('u').textContent=u;q('u').hidden=!u}
 ['s','g','b'].forEach(i=>q(i).onchange=ciz);ciz()</script></body></html>"""
 with open(f"{CIKTI}/index.html", "w", encoding="utf-8") as f:
-    f.write(HTML.replace("__VERI__", json.dumps(veri, ensure_ascii=False)))
+    f.write(HTML.replace("__BOS__", json.dumps(app.UYARI_BOS, ensure_ascii=False)).replace("__AZM__", json.dumps(app.UYARI_AZ, ensure_ascii=False)).replace("__AZ__", str(app.AZ_TAHMIN)).replace("__VERI__", json.dumps(veri, ensure_ascii=False)))
 print("Site hazır:", CIKTI)

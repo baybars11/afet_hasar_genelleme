@@ -1,8 +1,10 @@
 # Uydu Görüntülerinden Bina Hasar Sınıflandırması ve Görülmemiş Afetlerde Genelleme
 
-Afet öncesi ve sonrası uydu görüntülerinden binaları hasarlı/hasarsız olarak sınıflandıran ve modelin **eğitimde görmediği afetlerde** ne kadar çalıştığını ölçen bitirme projesi.
+Afet öncesi ve sonrası uydu görüntülerinden binaları hasarlı/hasarsız olarak sınıflandıran ve modelin **eğitimde görmediği afetlerde** ne kadar çalıştığını ölçen Seçmeli Tasarım Dersi I projesi.
 
 Berke Kaan Demiral, Atatürk Üniversitesi Bilgisayar Mühendisliği. Danışman: Doç. Dr. Ferhat Bozkurt.
+
+**Demo:** https://phenomenal-treacle-3d2954.netlify.app
 
 ![Demodaki öncelik haritası](gorseller/oncelik_haritasi.png)
 
@@ -24,7 +26,7 @@ ResNet-18, 13 test olayının ortalama ROC-AUC değeri, 3 tohum:
 - Aynı hasar türünden örnek görmemek ek kayba yol açar: −0,065 [−0,070; −0,061] (sadece sonra). Veri miktarı eşitlendiğinde de kaybın büyük kısmı kalır (tek tohumlu kontrol).
 - Yangın ve tornado yeni olaya iyi aktarılır, su kaynaklı hasar en zorudur.
 - Etiketsiz alan uyarlaması (AdaBN) işe yaramamıştır: ROC-AUC 13 olayın hepsinde düşmüştür, ortalama −0,045 [−0,052; −0,038] (tek tohum).
-- Model bina çevresinden de yararlanır: resmî test setindeki sekiz eğitim olayında bina kapatıldığında ROC-AUC 0,966'dan 0,699'a iner ama şans düzeyinin üzerinde kalır.
+- Model bina çevresinden de yararlanır: resmî test setindeki sekiz eğitim olayında bina kapatıldığında ROC-AUC 0,966'dan 0,699'a iner ama şans düzeyinin üzerinde kalır. Sonuç, kapatılan bölge üç farklı yolla doldurulduğunda da geçerlidir (0,68–0,74).
 - xBD resmî test setinde (48.577 bina) ROC-AUC 0,948, F1 0,680 (sadece sonra). Hafif hasarlı binalar hariç tutulduğu ve hazır bina sınırları kullanıldığı için xView2 puanlarıyla doğrudan karşılaştırılamaz.
 
 ## Yöntem
@@ -60,11 +62,16 @@ python statik_olustur.py   # statik site (site/ klasörü)
 
 Model ağırlıkları depoda yer almaz.
 
+## Tekrarlanabilirlik
+
+- Veri bölmesi sabit tohumla (0) yapılır. ResNet-18 ana deneyleri 0, 1 ve 2 tohumlarıyla; veri miktarı kontrolü, yalnızca afet öncesi görüntü kontrolü, AdaBN ve Grad-CAM tohum 0 ile yürütülmüştür.
+- Son oturumdaki sürümler (27.12.2026, Google Colab, T4 GPU): Python 3.13.18, PyTorch 2.14.1, torchvision 0.29.1, NumPy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1, scikit-image 0.25.2. Önceki oturumların sürümleri kaydedilmemiştir.
+
 ## Sınırlılıklar
 
 - Bina tespiti yapılmaz, xBD'nin bina sınırları kullanılır.
 - Veride deprem hasarı çok azdır; sonuçlar modelin bir depremde nasıl çalışacağını göstermez.
-- Öncelik haritası modelin bulduğu binalara dayanır. Listenin boş olması hasar olmadığı anlamına gelmez.
+- Öncelik haritası modelin bulduğu binalara dayanır. Listenin boş olması hasar olmadığı anlamına gelmez; demo bu durumda uyarı gösterir.
 - Araştırma prototipidir, saha doğrulamasının yerini tutmaz.
 
 ## Veri ve lisans

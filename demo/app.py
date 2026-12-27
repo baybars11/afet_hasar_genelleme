@@ -12,6 +12,9 @@ KOK = os.path.dirname(os.path.abspath(__file__))
 SAHNE_DIR, MODEL_DIR = os.path.join(KOK, "sahneler"), os.path.join(KOK, "modeller")
 BOYUT, BOYUT_GIRDI, PAY, MIN_KENAR = 64, 96, 1.5, 8
 ETIKET = {"no-damage": 0, "major-damage": 1, "destroyed": 1}
+AZ_TAHMIN = 5       # hasarlı bulunan bina bundan azsa öncelik listesinde uyarı gösterilir
+UYARI_BOS = "⚠️ Model bu sahnede hasarlı bina bulmadı. Bu, hasar olmadığı anlamına gelmez; model bu afeti tanıyamıyor olabilir. Öncelik listesini kullanmayın, sahneyi elle inceleyin."
+UYARI_AZ = "⚠️ Liste yalnızca birkaç binaya dayanıyor (hasarlı bulunan bina sayısı 5’ten az). Sıralama güvenilir değildir."
 IZGARA, ILK = 8, 5   # öncelik haritası: 8x8 kare, ilk 5 kare listelenir
 YESIL, KIRMIZI, GRI = (40, 200, 90), (235, 50, 50), (170, 170, 170)
 ORT = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
@@ -126,19 +129,20 @@ def oncelik(img, pol, y, s, t):
     kapsam = float(gercek[sira].sum() / y.sum()) if y.sum() else None      # gerçekte hasarlıların ne kadarı bu karelerde
     pay = float(bina[sira].sum() / len(y))                                 # bütün binaların ne kadarı bu karelerde
     en_iyi = float(np.sort(gercek)[::-1][:ILK].sum() / y.sum()) if y.sum() else None   # ulaşılabilecek en yüksek oran
-    return harita, liste, dict(kapsam=kapsam, pay=pay, en_iyi=en_iyi)
+    return harita, liste, dict(kapsam=kapsam, pay=pay, en_iyi=en_iyi, bulunan=int(t.sum()))
 
 
 def yuzde(v):
     return "–" if v is None else f"%{100 * v:.0f}"
 
 
-def oncelik_metni(liste, o):
+def oncelik_metni(liste, o, bulunan):
     if not liste:
-        return "Model bu sahnede hasarlı bina bulmadı, öncelik listesi yok."
+        return f"### {UYARI_BOS}"
     tablo = "| Sıra | Kare | Hasarlı bulunan | Değerlendirilen bina |\n|---|---|---|---|\n"
     tablo += "\n".join(f"| {a} | {b} | {c} | {e} |" for a, b, c, e in liste)
-    return (tablo + f"\n\nBu kareler, gerçekte hasarlı binaların {yuzde(o['kapsam'])} kadarını, "
+    uyari = f"### {UYARI_AZ}\n\n" if bulunan < AZ_TAHMIN else ""
+    return (uyari + tablo + f"\n\nBu kareler, gerçekte hasarlı binaların {yuzde(o['kapsam'])} kadarını, "
             f"değerlendirilen bütün binaların {yuzde(o['pay'])} kadarını içeriyor.")
 
 
@@ -175,7 +179,7 @@ def calistir(sahne, girdi, bilgi):
 
 def arayuz(sahne, girdi, bilgi):
     on, gercek, tahmin, ozet, harita, liste, oran = calistir(sahne, girdi, bilgi)
-    return on, gercek, tahmin, ozet, harita, oncelik_metni(liste, oran)
+    return on, gercek, tahmin, ozet, harita, oncelik_metni(liste, oran, oran["bulunan"])
 
 
 ACIKLAMA = """# Uydu görüntülerinden bina hasar sınıflandırması
